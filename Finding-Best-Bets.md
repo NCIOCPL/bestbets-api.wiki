@@ -14,6 +14,6 @@ At a very high level, the controller calls the match service to find a list of c
 flowchart
   controller -->|"Get category ID(s)"| match[Match Service] -->|Get token count| analyzer[Analyzer Service] --> ESA[/Elasticsearch Analyzer/]
                  match                --->|Get matching synonyms| ES
-  controller --> display[Display Service] --->                    ES[(Elasticsearch)]
+  controller -->|Get categories| display[Display Service] --->                    ES[(Elasticsearch)]
 
 ```
