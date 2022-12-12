@@ -11,7 +11,7 @@ GET /bestbets_live_v1/categorydisplay/36268
 ## Match up to `n` tokens
 
 ```
-GET /bestbets_live_v1
+GET /bestbets_live_v1/_search
 {
     "query" : {
         "bool": {
@@ -29,7 +29,7 @@ GET /bestbets_live_v1
 ## Match exactly `n` tokens
 
 ```
-GET /bestbets_live_v1
+GET /bestbets_live_v1/_search
 {
     "query" : {
         "bool": {
