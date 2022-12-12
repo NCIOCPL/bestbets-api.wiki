@@ -5,3 +5,41 @@
 ```
 GET /bestbets_live_v1/categorydisplay/36268
 ```
+
+# Best Bets Match
+
+## Match up to `n` tokens
+
+```
+GET /bestbets_live_v1
+{
+    "query" : {
+        "bool": {
+            "must": [
+                {"range": {"tokencount": {"lte": 4}}},
+                {"term": {"is_exact": 0}},
+                {"term": {"language": "en"}},
+                {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
+            ]
+        }
+    }
+}
+```
+
+## Match exactly `n` tokens
+
+```
+GET /bestbets_live_v1
+{
+    "query" : {
+        "bool": {
+            "must": [
+                {"term": {"tokencount": 4}},
+                {"term": {"is_exact": 0}},
+                {"term": {"language": "en"}},
+                {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
+            ]
+        }
+    }
+}
+```
