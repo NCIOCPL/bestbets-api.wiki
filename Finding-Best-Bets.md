@@ -30,3 +30,11 @@ After the `synonyms` documents have been retrieved, they are filtered to remove 
 
 After this filtering, the remaining category IDs are returned to the caller.
 
+
+## Token Analyzer Serivce
+
+The public interface to the token analyzer service is composed of a single `GetTokenCount` method which takes a search collection and search term as inputs and returns the number of tokens in the term.
+
+The number of tokens is determined by calling the Elasticsearch analyzer service, specifying the `nostem` analyzer. The number of tokens returned by the analyzer service is returned with no further processing.
+
+
