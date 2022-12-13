@@ -26,7 +26,9 @@ An implementation detail which impacts the design of the display service is that
 
 The public interface to the Match service is composed of a single `GetMatches` method which retrieves a list of category IDs.
 
-Internally, the match service uses the token analyzer service to determine the number of tokens in the search string. This becomes the maximum number of tokens to match. The match service then queries Elasticsearch to find all `synonyms` documents which match the search term and have up to maximum number of tokens. Documents having the exact number of tokens are also required to have their `is_exact` field set to `1`.
+Internally, the match service uses the token analyzer service to determine the number of tokens in the search string. This becomes the maximum number of tokens to match.
+
+The match service then makes one or more queries Elasticsearch to find all `synonyms` documents which match the search term and have up to maximum number of tokens. That is, one query for each number from one up to the maximum number of tokens. Documents having the exact number of tokens are also required to have their `is_exact` field set to `1`.
 
 After the `synonyms` documents have been retrieved, they are filtered to remove any where the document's `is_negated` field is set to true. (A "Don't match for this term" synonym. [Is this an antonym?])
 
