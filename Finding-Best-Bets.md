@@ -43,4 +43,5 @@ The number of tokens is determined by calling the Elasticsearch analyzer service
 
 The public interface to the display service is composed of a single `GetBestBetForDisplay` method which takes a search collection and a single category ID as inputs and returns a list of corresponding display objects.
 
+The display document is retrieved via a single `GET` operation based on its ID and using the search collection to choose the index.
  
