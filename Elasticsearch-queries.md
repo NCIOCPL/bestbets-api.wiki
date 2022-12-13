@@ -35,7 +35,7 @@ GET /bestbets_live_v1/_search
         "bool": {
             "must": [
                 {"term": {"tokencount": 4}},
-                {"term": {"is_exact": 0}},
+                {"term": {"is_exact": 1}},
                 {"term": {"language": "en"}},
                 {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
             ]
