@@ -22,7 +22,8 @@ GET /bestbets_live_v1/_search
                 {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
             ]
         }
-    }
+    },
+    "size": 10000
 }
 ```
 
@@ -40,6 +41,7 @@ GET /bestbets_live_v1/_search
                 {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
             ]
         }
-    }
+    },
+    "size": 10000
 }
 ```
