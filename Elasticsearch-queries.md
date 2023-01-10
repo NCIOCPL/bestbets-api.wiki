@@ -27,7 +27,7 @@ GET /bestbets_live_v1/_search
 }
 ```
 
-## Match for `n` tokens
+## Up to `n` tokens OR exact match
 
 ```
 GET /bestbets_live_v1/_search
