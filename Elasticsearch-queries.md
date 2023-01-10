@@ -27,21 +27,36 @@ GET /bestbets_live_v1/_search
 }
 ```
 
-## Match exactly `n` tokens
+## Match for `n` tokens
 
 ```
 GET /bestbets_live_v1/_search
 {
     "query" : {
         "bool": {
-            "must": [
-                {"term": {"tokencount": 4}},
-                {"term": {"is_exact": 1}},
-                {"term": {"language": "en"}},
-                {"match": {"synonym": {"query": "tumor", "minimum_should_match": 4}}}
+            "should": [
+                {
+                    "bool": {
+                        "must": [
+                            {"range": {"tokencount": {"lte": 5}}},
+                            {"term": {"is_exact": 0}},
+                            {"term": {"language": "en"}},
+                            {"match": {"synonym": {"query": "Time to End Cancer as We Know It", "minimum_should_match": 5}}}
+                        ]
+                    }
+                },
+                {
+                    "bool": {
+                        "must": [
+                            {"term": {"tokencount": 5}},
+                            {"term": {"is_exact": 1}},
+                            {"term": {"language": "en"}},
+                            {"match": {"synonym": {"query": "Time to End Cancer as We Know It", "minimum_should_match": 5}}}
+                        ]
+                    }
+                }
             ]
         }
     },
     "size": 10000
-}
-```
+}```
